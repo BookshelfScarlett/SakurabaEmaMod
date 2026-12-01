@@ -1,9 +1,7 @@
-﻿using SakurabaEmaMod.Core;
-using SakurabaEmaMod.Globals.Class;
+﻿using SakurabaEmaMod.Globals.Class;
 using SakurabaEmaMod.Globals.Enums;
 using SakurabaEmaMod.Globals.Methods;
 using SakurabaEmaMod.Projs;
-using SakurabaEmaMod.Rarity.RarityShiny;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -20,7 +18,6 @@ namespace SakurabaEmaMod.Items
         public int FlavorTooltipIndex = -1;
         public override void ExSD()
         {
-            Item.rare = SetRarity;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.noUseGraphic = true;
@@ -42,21 +39,6 @@ namespace SakurabaEmaMod.Items
             //植入Tooltip。
             tooltips.Insert(FlavorTooltipIndex + 1, flavorTooltip);
             tooltips.Insert(FlavorTooltipIndex + 2, realTooltip);
-        }
-        public override bool PreDrawTooltipLine(DrawableTooltipLine line, ref int yOffset)
-        {
-            if (!ManosabaRaritySystem.Instance.DrawRarityEffect(line, SetCharactor))
-            {
-                if (line.IsThisLine("Tooltip0") || line.IsThisLine("Tootlip1"))
-                {
-                    JougasakiNoahRarity.DrawMore(line);
-                }
-                return false;
-            }
-            else
-            {
-                return true;
-            }
         }
         public override bool CanShoot(Player player)
         {

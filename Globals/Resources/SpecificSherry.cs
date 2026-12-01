@@ -1,10 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using SakurabaEmaMod.Assets.Register;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -38,7 +34,7 @@ namespace SakurabaEmaMod.Globals.Resources
         {
             SherryDrawTimer += 1f;
             if (ToRadians(360f) < ToRadians(SherryDrawTimer))
-                SherryDrawTimer= -360f;
+                SherryDrawTimer = -360f;
             Osci = Vector2.UnitY * (float)(Math.Sin(ToRadians(SherryDrawTimer / 2)) * 3f);
 
             context.texture = ManosabaResource.TachibanaSherryBar.Panel_MP_Right;

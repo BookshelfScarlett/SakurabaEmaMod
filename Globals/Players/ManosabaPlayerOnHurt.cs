@@ -50,7 +50,7 @@ namespace SakurabaEmaMod.Globals.Players
                     DrawAnanKillParticles();
                     AnanDeathSound();
                     break;
-                
+
                 case ManosabaGirlID.JougasakiNoah:
                     DrawNoahKillParticles();
                     NoahDeathSound();
@@ -65,7 +65,7 @@ namespace SakurabaEmaMod.Globals.Players
         {
             if (!DisableOrignalSound)
                 return;
-            
+
             hurtInfo.SoundDisabled = true;
             //代办：其余角色的承伤音效
             switch (ManosabaGirl)
@@ -85,7 +85,7 @@ namespace SakurabaEmaMod.Globals.Players
             }
         }
 
-        
+
 
         #region 艾玛
         //出于某些原因如果真的有神人玩家选择加载了樱羽艾玛死亡音效mod，则禁用这个物品的所有自定义音效

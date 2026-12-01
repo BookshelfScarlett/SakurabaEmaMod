@@ -65,6 +65,9 @@ namespace SakurabaEmaMod.Menus.Managemments
         /// 指针上一个所在位置
         /// </summary>
         public static Vector2 LastAnchorPosition = Vector2.Zero;
+        /// <summary>
+        /// 我他妈好像自己写了一个史山啊？
+        /// </summary>
         public static void CustomUpdate()
         {
             if (Main.menuMode == ManosabaMenu.ID)
@@ -119,12 +122,16 @@ namespace SakurabaEmaMod.Menus.Managemments
             }
             //播放视频的时候会直接阻止这里的传值
             //这史山你看我干不干你就完事了
-            if (!BloomVideo.PlayBloom)
-                UpdateNotBloomcases();
+            if (!UsingMinimalLoading)
+            {
+                if (!BloomVideo.PlayBloom)
+                    UpdateNotBloomcases();
+                else
+                    UpdateBloomCases();
+                BloomVideo.Update();
+            }
             else
-                UpdateBloomCases();
-            
-            BloomVideo.Update();
+                UpdateNotBloomcases();
         }
         private static void IdleUpdate()
         {
@@ -150,6 +157,7 @@ namespace SakurabaEmaMod.Menus.Managemments
         private static void UpdateNotBloomcases()
         {
             UpdateFading();
+            //按钮的飞入与飞出
             if (ButtonsHoverOut > 0.02f)
                 ButtonsHoverOut = Lerp(ButtonsHoverOut, 0f, 0.1f);
             else

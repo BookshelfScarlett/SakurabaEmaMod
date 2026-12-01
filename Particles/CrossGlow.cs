@@ -14,7 +14,7 @@ namespace SakurabaEmaMod.Particles
         public SpriteEffects se = SpriteEffects.None;
         public bool UseFadeIn = true;
         private bool NoLighting;
-        public CrossGlow(Vector2 position, Color color, int lifetime, float opacity, float scale, bool noLighting= true)
+        public CrossGlow(Vector2 position, Color color, int lifetime, float opacity, float scale, bool noLighting = true)
         {
             Position = position;
             DrawColor = color;
@@ -45,9 +45,9 @@ namespace SakurabaEmaMod.Particles
         }
         public override void Update()
         {
-            if(!NoLighting && !ManosabaClientConfig.Instance.ParticleDontEmitLight)
+            if (!NoLighting && !ManosabaClientConfig.Instance.ParticleDontEmitLight)
             {
-                Lighting.AddLight(Position, new Vector3(DrawColor.R / 255f, DrawColor.G /255f, DrawColor.B/255f));
+                Lighting.AddLight(Position, new Vector3(DrawColor.R / 255f, DrawColor.G / 255f, DrawColor.B / 255f));
             }
             if (LifetimeRatio < 0.5f)
             {

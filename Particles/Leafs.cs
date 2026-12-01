@@ -1,9 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using SakurabaEmaMod.Assets.Register;
+using SakurabaEmaMod.Core.ParticleSystem;
 using System;
 using Terraria;
-using SakurabaEmaMod.Core.ParticleSystem;
-using SakurabaEmaMod.Assets.Register;
 
 namespace SakurabaEmaMod.Particles
 {

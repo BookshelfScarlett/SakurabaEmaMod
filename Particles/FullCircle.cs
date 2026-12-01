@@ -8,7 +8,7 @@ using Terraria;
 
 namespace SakurabaEmaMod.Particles
 {
-    public class FullCircle: BaseParticle
+    public class FullCircle : BaseParticle
     {
         public int BlendStateType;
         public override int UseBlendStateID => BlendStateType;
@@ -26,7 +26,7 @@ namespace SakurabaEmaMod.Particles
             Velocity = velocity;
             DrawColor = InitColor = color;
             Lifetime = lifeTime;
-            Scale = BeginScale= scale;
+            Scale = BeginScale = scale;
             BlendStateType = BlendStateID.Alpha;
             FadeOut = 1f;
             NoLighting = noLighting;
@@ -38,7 +38,7 @@ namespace SakurabaEmaMod.Particles
             Velocity = velocity;
             DrawColor = InitColor = color;
             Lifetime = lifeTime;
-            Scale = BeginScale =scale;
+            Scale = BeginScale = scale;
             BlendStateType = blendStateType;
             FadeOut = 1f;
             NoLighting = noLighting;
@@ -60,7 +60,7 @@ namespace SakurabaEmaMod.Particles
             //Scale *= 0.93f;
             DrawColor = Color.Lerp(InitColor, InitColor * 0.2f, (float)Math.Pow(LifetimeRatio, 30));
             if (!NoLighting && !ManosabaClientConfig.Instance.ParticleDontEmitLight)
-                Lighting.AddLight(Position, new Vector3(DrawColor.R / 255f, DrawColor.G /255f, DrawColor.B/255f));
+                Lighting.AddLight(Position, new Vector3(DrawColor.R / 255f, DrawColor.G / 255f, DrawColor.B / 255f));
 
             Velocity *= 0.95f;
             Rotation = Velocity.ToRotation() + PiOver2;

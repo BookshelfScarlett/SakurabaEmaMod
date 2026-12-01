@@ -30,7 +30,7 @@ namespace SakurabaEmaMod.Particles
         {
             if (LifetimeRatio < 0.5f && FadeIn)
             {
-                Scale = Lerp(BeginScale/2f, BeginScale, EaseOutCubic(LifetimeRatio * 2));
+                Scale = Lerp(BeginScale / 2f, BeginScale, EaseOutCubic(LifetimeRatio * 2));
             }
             else
             {

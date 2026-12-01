@@ -1,10 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using Terraria;
-using SakurabaEmaMod.Core.ParticleSystem;
 using SakurabaEmaMod.Assets.Register;
 using SakurabaEmaMod.Core.Configs;
+using SakurabaEmaMod.Core.ParticleSystem;
+using System;
+using Terraria;
 
 namespace SakurabaEmaMod.Particles;
 
@@ -40,8 +40,8 @@ public class TurbulenceShinyOrb : BaseParticle
 
     public override void Update()
     {
-        if(!NoLighting && !ManosabaClientConfig.Instance.ParticleDontEmitLight)
-                Lighting.AddLight(Position, new Vector3(DrawColor.R / 255f, DrawColor.G /255f, DrawColor.B/255f));
+        if (!NoLighting && !ManosabaClientConfig.Instance.ParticleDontEmitLight)
+            Lighting.AddLight(Position, new Vector3(DrawColor.R / 255f, DrawColor.G / 255f, DrawColor.B / 255f));
         if (Speed != 0)
         {
             Vector2 idealVelocity = -Vector2.UnitY.RotatedBy(Lerp(-TurBulenceDirection, TurBulenceDirection, (float)Math.Sin(Time / 36f + SeedOffset) * 0.5f + 0.5f)) * Speed;
@@ -54,7 +54,7 @@ public class TurbulenceShinyOrb : BaseParticle
         //Scale大于0.45的时候把TimeLeft的值直接设置为……Time的大小，以处死射弹
         if (Scale <= BeginScale * 0.10f)
             Time = Lifetime;
-            
+
     }
 
     public override void Draw(SpriteBatch spriteBatch)

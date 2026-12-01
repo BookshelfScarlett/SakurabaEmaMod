@@ -10,7 +10,7 @@ using Terraria.UI.Chat;
 
 namespace SakurabaEmaMod.Menus.Class
 {
-    public abstract class ManosabaButtonClass : ManosabaHud 
+    public abstract class ManosabaButtonClass : ManosabaHud
     {
         /// <summary>
         /// 我草我因为自己写的超级史山代码导致我不得不新建一个是否用默认Opactiy
@@ -27,7 +27,7 @@ namespace SakurabaEmaMod.Menus.Class
         /// 魔裁的贴图需要准备两份。一份为选择的，一份为未选择的
         /// 这份为选择的那个
         /// </summary>
-        public virtual Texture2D UnChosenTexture { get; } 
+        public virtual Texture2D UnChosenTexture { get; }
         /// <summary>
         /// 贴图位置的偏移
         /// 因为使用的贴图由于裁剪问题并不一定是完全大小一致的
@@ -119,7 +119,7 @@ namespace SakurabaEmaMod.Menus.Class
         }
         public virtual void DrawString(SpriteBatch sb, Vector2 spritePosition)
         {
-            
+
         }
         public virtual void DrawWithTextValue(SpriteBatch spriteBatch)
         {

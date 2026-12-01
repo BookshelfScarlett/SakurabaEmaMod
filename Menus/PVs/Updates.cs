@@ -10,17 +10,19 @@ namespace SakurabaEmaMod.Menus.PVs
 {
     public class BloomVideo
     {
-        public static bool PlayBloom =false;
+        public static bool PlayBloom = false;
         public static bool IsDone;
         public static bool IsFullyDone;
         public static float InnerVolum = 1f;
         //是的孩子们这里有十几个控制动画的变量。史山就完事了你管他的聊那么多
-        public Vector2 DrawPos = new Vector2(Main.screenWidth /2f, Main.screenHeight / 2f);
+        public Vector2 DrawPos = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f);
         public static bool IsUnloadWorld = false;
         public static void Update()
         {
+            if (UsingMinimalLoading)
+                return;
             ManosabaMenu.BloomVideo.Volume = Main.musicVolume * ManosabaMenuUpdate.PVFlyIn;
-            if(IsUnloadWorld)
+            if (IsUnloadWorld)
             {
                 ManosabaMenu.BloomVideo.Stop();
                 IsUnloadWorld = false;
@@ -32,12 +34,13 @@ namespace SakurabaEmaMod.Menus.PVs
                 PlayBloom = false;
                 InnerVolum = 1;
                 IsDone = false;
-            }   
+            }
             //先卡住一会，在完
             if (PlayBloom && ManosabaMenu.BloomVideo.State == MediaState.Stopped)
             {
                 IsDone = true;
-                ManosabaMenu.BloomVideo.Play(ManosabaVideo.BloomPV.Value);
+                if (!UsingMinimalLoading)
+                    ManosabaMenu.BloomVideo.Play(ManosabaVideo.BloomPV.Value);
             }
             //写这坨史山你看我干不干你就完事了
             if (PlayBloom || ManosabaMenuUpdate.ButtonsHoverOut > 0)
@@ -54,6 +57,9 @@ namespace SakurabaEmaMod.Menus.PVs
         public static bool IsPressingPageDown = false;
         public static void Draw()
         {
+            if (UsingMinimalLoading)
+                return;
+
             if (!PlayBloom)
                 return;
             Texture2D videoTexture = ManosabaMenu.BloomVideo.GetTexture();

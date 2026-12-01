@@ -14,7 +14,7 @@ namespace SakurabaEmaMod.Rarity.RarityParticles
         public int Rotdir = 1;
         private bool UseJump;
 
-        public SakuraPetals(Vector2 position,Vector2 velocity, Color color, int lifetime, float Rot, float opacity, float scale, float speed, bool useJump =false)
+        public SakuraPetals(Vector2 position, Vector2 velocity, Color color, int lifetime, float Rot, float opacity, float scale, float speed, bool useJump = false)
         {
             Position = position;
             Velocity = velocity;
@@ -30,10 +30,10 @@ namespace SakurabaEmaMod.Rarity.RarityParticles
         }
         public override void CustomUpdate()
         {
-            Vector2 idealVelocity = Vector2.UnitY.RotatedBy(Lerp(-0.94f, 0.94f, (float)Math.Sin(Time / 36f + Main.rand.NextFloat(0,10000)) * 0.5f + 0.5f)) * Speed;
+            Vector2 idealVelocity = Vector2.UnitY.RotatedBy(Lerp(-0.94f, 0.94f, (float)Math.Sin(Time / 36f + Main.rand.NextFloat(0, 10000)) * 0.5f + 0.5f)) * Speed;
             float movementInterpolant = Lerp(0.05f, 0.1f, Utils.GetLerpValue(0, Lifetime / 2, Time, true));
             Velocity = Vector2.Lerp(Velocity, idealVelocity, movementInterpolant);
-            
+
             Vector2 addJump = Vector2.Zero;
             if (UseJump)
                 addJump = Vector2.UnitY * 0.05f;

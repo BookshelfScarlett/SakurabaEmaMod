@@ -128,12 +128,13 @@ namespace SakurabaEmaMod.Globals.Cutscenes
                 //暂时不知道咋解决。
                 //解决了，但是实际运行仍然会
                 //期盼一下玩家电脑问题得了。
-                ManosabaMenu.BloomVideo.Play(ManosabaVideo.BloomPV.Value);
+                if (!UsingMinimalLoading)
+                    ManosabaMenu.BloomVideo.Play(ManosabaVideo.BloomPV.Value);
                 FadingText = false;
                 IsDone = true;
                 IsNowPlaying = true;
                 IsStart = false;
-                
+
             }
         }
         /// <summary>

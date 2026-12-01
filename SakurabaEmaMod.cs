@@ -13,15 +13,15 @@ using Terraria.ModLoader;
 
 namespace SakurabaEmaMod
 {
-	// Please read https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Modding-Guide#mod-skeleton-contents for more information about the various files in a mod.
-	public class SakurabaEmaMod : Mod
-	{
+    // Please read https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Modding-Guide#mod-skeleton-contents for more information about the various files in a mod.
+    public class SakurabaEmaMod : Mod
+    {
         public static SakurabaEmaMod Instance;
         public static Mod CrossMod_FuckEmma = null;
         public const int EmaSoundID = 1;
         public override IContentSource CreateDefaultContentSource()
         {
-            if(!Main.dedServ)
+            if (!Main.dedServ)
             {
                 AddContent(new OgvReader());
             }
@@ -41,7 +41,7 @@ namespace SakurabaEmaMod
         {
             base.HandlePacket(reader, whoAmI);
             int packedID = reader.ReadInt32();
-            if(packedID == EmaSoundID)
+            if (packedID == EmaSoundID)
             {
                 Vector2 pos = reader.ReadVector2();
                 int soundType = reader.ReadInt32();

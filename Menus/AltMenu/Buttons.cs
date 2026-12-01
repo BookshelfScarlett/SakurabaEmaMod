@@ -57,7 +57,7 @@ namespace SakurabaEmaMod.Menus.AltMenu
         public override int TargetMenuID => MenuID.CharacterSelect;
         public override void ExOnMouseLeftRelease()
         {
-            SoundEngine.PlaySound(ManosabaSounds.Menu_LoadGame with { volume = 0.7f });
+            SoundEngine.PlaySound(ManosabaSounds.Menu_LoadGame with { Volume = 0.7f });
             ManosabaMenuMethods.ChangeMenu(TargetMenuID);
         }
     }
@@ -71,7 +71,7 @@ namespace SakurabaEmaMod.Menus.AltMenu
         public override int TargetMenuID => MenuID.Multiplayer;
         public override void ExOnMouseLeftRelease()
         {
-            SoundEngine.PlaySound(ManosabaSounds.Menu_LoadGame with { volume = 0.7f });
+            SoundEngine.PlaySound(ManosabaSounds.Menu_LoadGame with { Volume = 0.7f });
             ManosabaMenuMethods.ChangeMenu(TargetMenuID);
         }
 
@@ -140,7 +140,7 @@ namespace SakurabaEmaMod.Menus.AltMenu
         public override int UIDepth => 2;
         public override int TargetMenuID => MenuID.None;
         public override bool PreSetDepth() => false;
-    
+
     }
     public class CancelLoad : CancelButtonClass
     {
@@ -155,7 +155,7 @@ namespace SakurabaEmaMod.Menus.AltMenu
             SoundEngine.PlaySound(ManosabaSounds.Menu_Cancel);
         }
     }
-    public class CancelGallery : CancelButtonClass 
+    public class CancelGallery : CancelButtonClass
     {
         public override void OnMouseLeftRelease()
         {

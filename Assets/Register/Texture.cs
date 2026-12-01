@@ -50,13 +50,15 @@ namespace SakurabaEmaMod.Assets.Register
         public static Tex2DWithPath Particle_CrossGlow { get; set; }
         public static Tex2DWithPath Particle_Petal { get; set; }
         public static Tex2DWithPath Particle_NoahButterfly { get; set; }
-        public static Tex2DWithPath Particle_FullCircle{ get; set; }
-        public static Tex2DWithPath Particle_FullCircleHard{ get; set; }
-        public static Tex2DWithPath Particle_KiraStar{ get; set; }
+        public static Tex2DWithPath Particle_FullCircle { get; set; }
+        public static Tex2DWithPath Particle_FullCircleHard { get; set; }
+        public static Tex2DWithPath Particle_KiraStar { get; set; }
 
         public static Tex2DWithPath Texture_BloomShockwave { get; set; }
         public static Tex2DWithPath Texture_RarityGlow { get; set; }
         public static Tex2DWithPath Texture_WhiteCubeBig { get; set; }
+        public static Tex2DWithPath Hud_GlowEdge { get; set; }
+        public static Tex2DWithPath Hud_GlowNoEdge { get; set; }
 
         public static Tex2DWithPath InvisAsset { get; private set; }
         public static Texture2D Particle_SharpTear => TextureAssets.Extra[ExtrasID.SharpTears].Value;
@@ -77,11 +79,13 @@ namespace SakurabaEmaMod.Assets.Register
             Particle_FusableBall = new Tex2DWithPath($"{Path_Particle}{nameof(Particle_FusableBall)}");
             Particle_FullCircle = new Tex2DWithPath($"{Path_Particle}{nameof(Particle_FullCircle)}");
             Particle_FullCircleHard = new Tex2DWithPath($"{Path_Particle}{nameof(Particle_FullCircleHard)}");
-            Particle_KiraStar= new Tex2DWithPath($"{Path_Particle}{nameof(Particle_KiraStar)}");
+            Particle_KiraStar = new Tex2DWithPath($"{Path_Particle}{nameof(Particle_KiraStar)}");
 
             Texture_BloomShockwave = new Tex2DWithPath($"{Path_General}{nameof(Texture_BloomShockwave)}");
             Texture_RarityGlow = new Tex2DWithPath($"{Path_General}{nameof(Texture_RarityGlow)}");
             Texture_WhiteCubeBig = new Tex2DWithPath($"{Path_General}{nameof(Texture_WhiteCubeBig)}");
+            Hud_GlowEdge = new Tex2DWithPath($"{Path_General}{nameof(Hud_GlowEdge)}");
+            Hud_GlowNoEdge = new Tex2DWithPath($"{Path_General}{nameof(Hud_GlowNoEdge)}");
 
         }
         public override void Unload()
@@ -102,6 +106,9 @@ namespace SakurabaEmaMod.Assets.Register
             Texture_BloomShockwave = null;
             Texture_RarityGlow = null;
             Texture_WhiteCubeBig = null;
+
+            Hud_GlowEdge = null;
+            Hud_GlowNoEdge = null;
         }
     }
 }

@@ -58,15 +58,15 @@ namespace SakurabaEmaMod.Globals.Players
         public void DrawSherryMovingParticle()
         {
             if (Main.rand.NextBool())
-                return; 
+                return;
             Vector2 spawnPos = Main.rand.NextVector2FromRectangle(Utils.CenteredRectangle(Player.Center, new(Player.width, Player.height)));
-            Vector2 vel = Player.velocity.SafeNormalize(Vector2.UnitX).RotatedByRandom(PiOver4) * -Main.rand.NextFloat(1,6f);
+            Vector2 vel = Player.velocity.SafeNormalize(Vector2.UnitX).RotatedByRandom(PiOver4) * -Main.rand.NextFloat(1, 6f);
             Color randColor = RandLerpColor(Color.RoyalBlue, Color.SkyBlue);
-            new TurbulenceGlowOrb(spawnPos - Player.velocity.SafeNormalize(Vector2.UnitX) * Main.rand.NextFloat(2f, 2.9f), 0.82f, randColor, 120, 0.14f * Main.rand.NextFloat(0.8f,1.121f), vel.ToRotation()).Spawn();
+            new TurbulenceGlowOrb(spawnPos - Player.velocity.SafeNormalize(Vector2.UnitX) * Main.rand.NextFloat(2f, 2.9f), 0.82f, randColor, 120, 0.14f * Main.rand.NextFloat(0.8f, 1.121f), vel.ToRotation()).Spawn();
             if (ParticleTimer > 0)
                 return;
             ParticleTimer = 60f;
-            new KiraStar(spawnPos, vel / 4f, randColor, 120, vel.ToRotation(), 1,0.45f,fadeIn:true).Spawn();
+            new KiraStar(spawnPos, vel / 4f, randColor, 120, vel.ToRotation(), 1, 0.45f, fadeIn: true).Spawn();
         }
         public void DrawSherryStandingParticle()
         {
@@ -137,7 +137,7 @@ namespace SakurabaEmaMod.Globals.Players
             Vector2 vel = Player.velocity.SafeNormalize(Vector2.UnitX) * -Main.rand.NextFloat(4f);
             Color[] randColor = [Color.Red, Color.SkyBlue, Color.Yellow, Color.Green, Color.White];
             Color drawColor = Utils.SelectRandom(Main.rand, randColor);
-            new FullCircle(spawnPos - vel, vel+ Vector2.UnitY * Main.rand.NextFloat(1, 3) * 0.5f, drawColor, 80, 0.09f * Main.rand.NextFloat(0.4f, 1.1f), true).Spawn();
+            new FullCircle(spawnPos - vel, vel + Vector2.UnitY * Main.rand.NextFloat(1, 3) * 0.5f, drawColor, 80, 0.09f * Main.rand.NextFloat(0.4f, 1.1f), true).Spawn();
         }
 
         #endregion
@@ -149,7 +149,7 @@ namespace SakurabaEmaMod.Globals.Players
             //这里的写法潜在问题是如果有人试图手动操作玩家的贴图大小，则无法校准
             //但是……我还真没见过这种情况。先不管反正。
             //顺带一提这里的效果故意与艾玛复用。
-            Vector2 spawnPos = Player.direction > 0 ? new Vector2(Player.position.X- 5, Player.position.Y + 2) : new Vector2(Player.position.X + 20, Player.position.Y + 2);
+            Vector2 spawnPos = Player.direction > 0 ? new Vector2(Player.position.X - 5, Player.position.Y + 2) : new Vector2(Player.position.X + 20, Player.position.Y + 2);
             new CrossGlow(spawnPos, Color.Pink, 30, 1, 0.10f).Spawn();
             for (int i = 0; i < 3; i++)
             {
@@ -165,7 +165,7 @@ namespace SakurabaEmaMod.Globals.Players
         {
             //如果玩家速度过小，我们不生成粒子。
             Vector2 mountedPlayerPos = Player.Center;
-            Vector2 spawnPos = Main.rand.NextVector2FromRectangle(Utils.CenteredRectangle(mountedPlayerPos,new(30)));
+            Vector2 spawnPos = Main.rand.NextVector2FromRectangle(Utils.CenteredRectangle(mountedPlayerPos, new(30)));
             Vector2 vel = Player.velocity.SafeNormalize(Vector2.UnitX) * -Main.rand.NextFloat(0.3f, 1.25f) * 1.1f;
             //需往后移一些
             spawnPos += vel.SafeNormalize(Vector2.UnitX) * 15f;
@@ -194,7 +194,7 @@ namespace SakurabaEmaMod.Globals.Players
                     spawnPos += Vector2.UnitX * Main.rand.NextFloat(-5f, 6f);
                     Vector2 setpos = spawnPos;
                     Color setColor = RandLerpColor(Color.DeepSkyBlue, Color.White);
-                    new NoahButterfly(setpos, vec, setColor, 80, 1f, 0.14f, 0.8f,drawGlowingOrbParticle:true).Spawn();
+                    new NoahButterfly(setpos, vec, setColor, 80, 1f, 0.14f, 0.8f, drawGlowingOrbParticle: true).Spawn();
                     new CrossGlow(setpos, setColor, 20, 1, 0.05f, false, false).SpawnToPriority();
                 }
                 ParticleTimer = 120f;

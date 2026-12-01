@@ -14,7 +14,7 @@ namespace SakurabaEmaMod.Rarity.RarityParticles
         public float FadeOut;
         public Color InitColor;
         private bool UseHardCircle;
-        public RarityFullCircle(Vector2 position, Vector2 velocity, Color color, int lifeTime, float scale, bool useHardCircle= false)
+        public RarityFullCircle(Vector2 position, Vector2 velocity, Color color, int lifeTime, float scale, bool useHardCircle = false)
         {
             Position = position;
             Velocity = velocity;

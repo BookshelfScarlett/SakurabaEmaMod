@@ -10,8 +10,20 @@ using Terraria.UI.Chat;
 
 namespace SakurabaEmaMod.Rarity.RarityDrawHandler
 {
-    public static class RarityDrawHelper
+    public static partial class RarityDrawHelper
     {
+        public static void QuickSetupRarityBackground(this DrawableTooltipLine tooltipLine, Color glowColor, float glowScaleMult = 1)
+        {
+
+            string textValue = tooltipLine.Text;
+            Vector2 textSize = tooltipLine.Font.MeasureString(textValue);
+            Vector2 textCenter = textSize * 0.5f;
+            Vector2 textPosition = new(tooltipLine.X, tooltipLine.Y);
+            Vector2 glowPosition = new(tooltipLine.X + textCenter.X, tooltipLine.Y + textCenter.Y / 1.5f);
+            Vector2 glowScale = new Vector2(textSize.X * 0.135f, 0.6f) * glowScaleMult;
+            //绘制需要的……发光背景。
+            Main.spriteBatch.Draw(ManosabaTexture.Texture_RarityGlow.Value, glowPosition, null, glowColor.ToAddColor() * 0.85f, 0f, ManosabaTexture.Texture_RarityGlow.Value.Size() / 2f, glowScale, SpriteEffects.None, 0f);
+        }
         public static void DrawCustomTooltipLine(DrawableTooltipLine tooltipLine, Color glowColor, Color edgeColor, Color mainColor, float glowScaleMult = 1.2f)
         {
             string textValue = tooltipLine.Text;

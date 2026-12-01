@@ -8,23 +8,23 @@ using Terraria.ModLoader.IO;
 
 namespace SakurabaEmaMod.Items.Vanity
 {
-    public class NatsumeAnanItem : CharactorVanity
+    public class NatsumeAnanItem : CharactorVanityAlt
     {
-        public override short SetCharactor => ManosabaGirlID.NatsumeAnan;
-        public override void ExLoad()
+        protected override Charactor SetCharactor => Charactor.NatsumeAnan;
+        public override void Load()
         {
             EquipLoader.AddEquipTexture(Mod, TexturePath + "Hair", EquipType.Back, this);
+            base.Load();
         }
-        public override TextboxVanity VanityData => new TextboxVanity()
+        public override SideTextColor VanityData => new SideTextColor()
         {
-            BackgroundColor = Color.Lerp(Color.LightBlue, Color.MediumPurple, 0.5f) * .35f,
+            BackgroundColor = Color.Lerp(Color.LightBlue, Color.MediumPurple, 0.5f) * .95f,
             BackgroundEdgeColor = Color.White * .95f,
             TextColor = Color.White,
             TextEdgeColor = Color.Lerp(Color.RoyalBlue, Color.MediumPurple, 0.5f),
             TitleEdgeColor = Color.White,
             TitleColor = Color.Lerp(Color.RoyalBlue, Color.MediumPurple, 0.5f),
         };
-
         public override void AddRecipes()
         {
             CreateRecipe().
@@ -54,11 +54,11 @@ namespace SakurabaEmaMod.Items.Vanity
         public override void FrameEffects()
         {
             bool equip = false;
-            if(Main.gameMenu)
+            if (Main.gameMenu)
             {
                 GetArmorSlotItem(ref equip);
             }
-            if(equip)
+            if (equip)
             {
                 string name = "NatsumeAnanItem";
                 Player.back = EquipLoader.GetEquipSlot(Mod, name, EquipType.Back);

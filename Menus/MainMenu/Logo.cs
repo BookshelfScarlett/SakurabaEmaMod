@@ -14,7 +14,7 @@ namespace SakurabaEmaMod.Menus.MainMenu
     {
         public override Texture2D UnChosenTexture => ManosabaMenuAssets.Main_Title.Texture.Value;
         public override Texture2D ChosenTexture => ManosabaMenuAssets.Main_Title_CN.Texture.Value;
-        public override Vector2 Center => new Vector2(Main.screenWidth/ 2 +500f, 200f);
+        public override Vector2 Center => new Vector2(Main.screenWidth / 2 + 500f, 200f);
         public override bool ShouldDrawText => false;
         public override Rectangle Hitbox => Utils.CenteredRectangle(Center, new Vector2(400f, 400f));
         public float HoverScale = 1f;
@@ -46,9 +46,11 @@ namespace SakurabaEmaMod.Menus.MainMenu
             //同样如果logo没有完全出现，不要执行操作
             if (LogoScaleRatios < 1)
                 return;
+            if (UsingMinimalLoading)
+                return;
             if (!IsDoneMoonLordFight)
                 return;
-            if(isHover)
+            if (isHover)
             {
                 HoverScale = Lerp(HoverScale, 1.2f, 0.1f);
             }
@@ -63,6 +65,9 @@ namespace SakurabaEmaMod.Menus.MainMenu
             //同样如果logo没有完全出现，不要执行操作
             if (LogoScaleRatios < 1)
                 return;
+            if (UsingMinimalLoading)
+                return;
+
             if (!IsDoneMoonLordFight)
                 return;
             if (!BloomVideo.PlayBloom)

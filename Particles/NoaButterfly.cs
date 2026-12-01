@@ -22,7 +22,7 @@ namespace SakurabaEmaMod.Particles
         private float swingOffsetX;
         private bool NoLighting;
         private bool DrawGlowingOrbParticle;
-        public NoahButterfly(Vector2 position, Vector2 beginVector, Color color, int lifeTime, float opacity, float scale, float speed, bool noLighting = false, bool drawGlowingOrbParticle= false)
+        public NoahButterfly(Vector2 position, Vector2 beginVector, Color color, int lifeTime, float opacity, float scale, float speed, bool noLighting = false, bool drawGlowingOrbParticle = false)
         {
             Position = position;
             BeginVector = beginVector;
@@ -64,7 +64,7 @@ namespace SakurabaEmaMod.Particles
                 //轻微旋转：随摆动调整角度，增强真实感
                 Rotation = BeginVector.ToRotation() + swingOffsetX * 0.02f;
                 //每100帧有概率变向
-                if (Main.rand.NextBool(100)) 
+                if (Main.rand.NextBool(100))
                     BeginVector = BeginVector.RotatedBy(Main.rand.NextFloat(-0.2f, 0.2f));
 
                 //透明度随生命周期渐变

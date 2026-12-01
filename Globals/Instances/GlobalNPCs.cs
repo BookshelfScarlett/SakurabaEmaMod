@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 
 namespace SakurabaEmaMod.Globals.Instances
 {
-    public class ManosabaGlobalNPCs : GlobalNPC 
+    public class ManosabaGlobalNPCs : GlobalNPC
     {
         public override bool InstancePerEntity => true;
         //shorthand
@@ -24,17 +24,20 @@ namespace SakurabaEmaMod.Globals.Instances
             //这里走的是玩家的标记。
             if (ModPlayer.IsDoneFinalBossFight)
                 return;
-            switch (npc.type)
+            if (!UsingMinimalLoading)
             {
-                case NPCID.MoonLordCore:
-                    if (!ManosabaClientConfig.Instance.NoFinalBloomPlay)
-                        CutsceneManager.QueueCutscene(GetInstance<BloomCutScene>());
-                    //我不建议扔到cutsecene的end里判断而是在这里判断
-                    //究其原因是videoplayer的神奇代码导致这里视频的cutscene实际上比较危险
-                    //在这里直接进行写入更好
-                    ModPlayer.IsDoneFinalBossFight = true;
-                    ManosabaMenuSystem.Instance.ReimplementJson(true);
-                    break;
+                switch (npc.type)
+                {
+                    case NPCID.MoonLordCore:
+                        if (!ManosabaClientConfig.Instance.NoFinalBloomPlay)
+                            CutsceneManager.QueueCutscene(GetInstance<BloomCutScene>());
+                        //我不建议扔到cutsecene的end里判断而是在这里判断
+                        //究其原因是videoplayer的神奇代码导致这里视频的cutscene实际上比较危险
+                        //在这里直接进行写入更好
+                        ModPlayer.IsDoneFinalBossFight = true;
+                        ManosabaMenuSystem.Instance.ReimplementJson(true);
+                        break;
+                }
             }
         }
     }

@@ -87,5 +87,31 @@ Configs: {
 				默认关闭
 				'''
 		}
+
+		UseDefaultFont: {
+			Label: "[i:AlphabetStatue0]侧边栏使用默认字体"
+			Tooltip:
+				'''
+				启用后，让侧边栏的内容不再使用模组提供的字体
+				而使用泰拉瑞亚原版加载的字体
+				默认关闭
+				'''
+		}
+	}
+
+	ManosabaServerConfig: {
+		DisplayName: 服务器设置
+
+		MinimalLoading: {
+			Label: "[i:ArrowSign]资源最小化加载"
+			Tooltip:
+				'''
+				启用后，模组将会以尽可能占用最小的方式启动
+				在这个选项下会禁用包括Bloom(PVs)视频资源的加载
+				同时会禁用除樱羽艾玛、二阶堂希罗和夏目安安以外的主界面配置选项
+				如果你不想让模组占用内容过大的话，那可能会用的上这个
+				默认关闭
+				'''
+		}
 	}
 }

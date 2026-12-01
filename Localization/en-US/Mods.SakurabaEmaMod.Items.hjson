@@ -1,11 +1,11 @@
-SakurabaEmma: {
+SakurabaEmaItem: {
 	DisplayName: Otherworldly Beret
 	Tooltip: Press middle-click while hovering on this to switch sound effects
-	FlavorTooltip: -The Reviled One-
-	RealTooltip:
+	SinnerType: The Reviled One
+	SinnerTooltip:
 		'''
-		She is one who deserves revulsion.
-		And the one who loathes her more than anyone...is herself.
+		She is one who deserves revulsion
+		And the one who loathes her more than anyone...is herself
 		'''
 	KiangSound: Current Sound: Kiang Only
 	RegularSound: Current Sound: Regular
@@ -14,11 +14,11 @@ SakurabaEmma: {
 NatsumeAnanItem: {
 	DisplayName: A Child's Sketchbook
 	Tooltip: ""
-	SinnerType: -The Lying Sleeping Princess-
+	SinnerType: The Lying Sleeping Princess
 	SinnerTooltip:
 		'''
-		She sleeps alone again today.
-		Hurting none keeps her unhurt.
+		She sleeps alone again today
+		Hurting none keeps her unhurt
 		'''
 }
 
@@ -32,22 +32,24 @@ NoaPainter: {
 NikaidouHiroItem: {
 	DisplayName: Flower of Righteous Reason
 	Tooltip: ""
-	SinnerType: -Executor of Justice-
+	SinnerType: Executor of Justice
 	SinnerTooltip:
 		'''
-		Not a single blemish mars the path she has walked.
-		In that ideal land of self-perfection, there is no place for such an abomination as a gallows.
+		Not a single blemish mars the path she has walked
+		In that ideal land of self-perfection, there is no
+		place for such an abomination as a gallows
 		'''
 }
 
 JougasakiNoahItem: {
 	DisplayName: Disguised Short Hat
 	Tooltip: Press middle-click while hovering on this to switch death sound effects
-	SinnerType: -The Hypocritical Artist-
+	SinnerType: The Hypocritical Artist
 	SinnerTooltip:
 		'''
-		She struggles relentlessly in agony.
-		Yet she never realizes that the chains binding her are none other than her own tail.
+		She struggles relentlessly in agony
+		Yet she never realizes that the chains
+		binding her are none other than her own tail
 		'''
 	CrySound: Current Death Sound: Child's Sob
 	RegularSound: Current Death Sound: Regular
@@ -56,10 +58,26 @@ JougasakiNoahItem: {
 TachibanaSherryItem: {
 	DisplayName: Compact Magnifier
 	Tooltip: ""
-	SinnerType: -Destroyer Detective-
+	SinnerType: Destroyer Detective
 	SinnerTooltip:
 		'''
-		She destroyed everything.
-		      Whether it was the cases, the people, or even her own heart.
+		She destroyed everything
+		Whether it was the cases,
+		the people, or even her own heart
 		'''
+}
+
+HikariMeruruItem: {
+	DisplayName: Hikari Meruru Item
+	Tooltip: ""
+}
+
+KurobeNanokaItem: {
+	DisplayName: Kurobe Nanoka Item
+	Tooltip: ""
+}
+
+HikamiMeruruItem: {
+	DisplayName: Hikami Meruru Item
+	Tooltip: ""
 }

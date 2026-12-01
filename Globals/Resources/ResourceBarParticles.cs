@@ -3,7 +3,6 @@ using SakurabaEmaMod.Globals.Enums;
 using SakurabaEmaMod.Globals.Methods;
 using SakurabaEmaMod.Rarity.RarityDrawHandler;
 using SakurabaEmaMod.Rarity.RarityParticles;
-using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;

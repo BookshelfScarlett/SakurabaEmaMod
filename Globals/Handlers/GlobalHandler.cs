@@ -1,10 +1,12 @@
 ﻿using Microsoft.Xna.Framework;
+using SakurabaEmaMod.Core.Configs;
 using Terraria;
 
 namespace SakurabaEmaMod.Globals.Handlers
 {
     public static class GlobalHandlers
     {
+        public static bool UsingMinimalLoading => ManosabaServerConfig.Instance.MinimalLoading;
         public static float RandRotTwoPi
         {
             get

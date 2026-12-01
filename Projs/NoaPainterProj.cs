@@ -3,14 +3,13 @@ using Microsoft.Xna.Framework.Graphics;
 using SakurabaEmaMod.Globals.Class;
 using SakurabaEmaMod.Globals.Enums;
 using SakurabaEmaMod.Globals.Handlers;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace SakurabaEmaMod.Projs
 {
-    public class NoaPainterProj :  CharactorProj
+    public class NoaPainterProj : CharactorProj
     {
         public override bool IsLoadingEnabled(Mod mod) => false;
         public override short SetCharactor => ManosabaGirlID.JougasakiNoah;
@@ -67,7 +66,7 @@ namespace SakurabaEmaMod.Projs
             PainterAni.MaxProgress[1] = 15 * Projectile.MaxUpdates;
             InitMouseVec = (Main.MouseWorld - Owner.Center).SafeNormalize(Vector2.UnitX);
             MouseVecRot = InitMouseVec.ToRotation();
-            
+
         }
 
         private void UpdateProjData()
@@ -76,7 +75,7 @@ namespace SakurabaEmaMod.Projs
             Owner.heldProj = Projectile.whoAmI;
             Owner.itemTime = Owner.itemAnimation = 2;
             Owner.ChangeDir((Main.MouseWorld.X > Owner.Center.X).ToDirectionInt());
-            Vector2 HeldAimPoint = new Vector2(10 , 0f).RotatedBy(Projectile.rotation);
+            Vector2 HeldAimPoint = new Vector2(10, 0f).RotatedBy(Projectile.rotation);
             float ArmRot = (Projectile.Center + HeldAimPoint - Owner.Center).ToRotation();
             Owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, ArmRot - PiOver2);
         }

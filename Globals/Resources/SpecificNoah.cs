@@ -20,7 +20,7 @@ namespace SakurabaEmaMod.Globals.Resources
             //由于图层问题，诺亚的血条板子必须得在这里画
             context.texture = ManosabaResource.JougasakiNoahBar.Panel_HP_Right;
             context.source = context.texture.Frame();
-            context.position += Vector2.UnitX * 15f - Vector2.UnitY * 25f +Osci * 0.5f;
+            context.position += Vector2.UnitX * 15f - Vector2.UnitY * 25f + Osci * 0.5f;
             context.scale *= 1.1f;
             context.rotation += ToRadians(10);
             context.Draw();
@@ -58,4 +58,4 @@ namespace SakurabaEmaMod.Globals.Resources
 
         }
     }
-    }
+}

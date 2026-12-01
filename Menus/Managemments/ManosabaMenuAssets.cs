@@ -50,10 +50,6 @@ namespace SakurabaEmaMod.Menus.Managemments
         public static MenuTexPath Alt_CornerDeco { get; private set; }
         public static MenuTexPath Alt_Mask { get; private set; }
 
-        public static MenuTexPath Yard_Tlipoca1 { get; private set; }
-        public static MenuTexPath Yard_Tlipoca2 { get; private set; }
-        public static MenuTexPath Yard_Leaf1 { get; private set; }
-        public static MenuTexPath Yard_Leaf2 { get; private set; }
 
         public static MenuTexPath[] ManosabaBackgroundList = new MenuTexPath[15];
         public override void Load()
@@ -69,10 +65,13 @@ namespace SakurabaEmaMod.Menus.Managemments
             Still_Ema = new MenuTexPath($"{StillPath}{nameof(Still_Ema)}");
             Still_Hiro = new MenuTexPath($"{StillPath}{nameof(Still_Hiro)}");
             Still_Anan = new MenuTexPath($"{StillPath}{nameof(Still_Anan)}");
-            Still_Noah = new MenuTexPath($"{StillPath}{nameof(Still_Noah)}");
-            Still_HannaSherry = new MenuTexPath($"{StillPath}{nameof(Still_HannaSherry)}");
-            Still_YukiMeruru = new MenuTexPath($"{StillPath}{nameof(Still_YukiMeruru)}");
-            Still_Margo = new MenuTexPath($"{StillPath}{nameof(Still_Margo)}");
+            if (!UsingMinimalLoading)
+            {
+                Still_Noah = new MenuTexPath($"{StillPath}{nameof(Still_Noah)}");
+                Still_HannaSherry = new MenuTexPath($"{StillPath}{nameof(Still_HannaSherry)}");
+                Still_YukiMeruru = new MenuTexPath($"{StillPath}{nameof(Still_YukiMeruru)}");
+                Still_Margo = new MenuTexPath($"{StillPath}{nameof(Still_Margo)}");
+            }
             Main_Mask = new MenuTexPath($"{Path}{nameof(Main_Mask)}");
             Main_Title = new MenuTexPath($"{Path}{nameof(Main_Title)}");
             Main_Title_CN = new MenuTexPath($"{Path}{nameof(Main_Title_CN)}");
@@ -86,15 +85,14 @@ namespace SakurabaEmaMod.Menus.Managemments
             Alt_CornerDeco = new MenuTexPath($"{Path}{nameof(Alt_CornerDeco)}");
             Alt_Mask = new MenuTexPath($"{Path}{nameof(Alt_Mask)}");
 
-            Yard_Tlipoca1 = new MenuTexPath($"{StillPath}{nameof(Yard_Tlipoca1)}");
-            Yard_Tlipoca2 = new MenuTexPath($"{StillPath}{nameof(Yard_Tlipoca2)}");
-            Yard_Leaf1 = new MenuTexPath($"{StillPath}{nameof(Yard_Leaf1)}");
-            Yard_Leaf2 = new MenuTexPath($"{StillPath}{nameof(Yard_Leaf2)}");
 
 
 
             //完成内容的实例化后再把这些东西扔进数组内调用
-            ManosabaBackgroundList = [Still_Ema, Still_Hiro, Still_Anan, Still_Noah, Still_HannaSherry, Still_YukiMeruru, Still_Margo, Yard_Tlipoca1, Yard_Tlipoca2, Yard_Leaf1, Yard_Leaf2];
+            if (!UsingMinimalLoading)
+                ManosabaBackgroundList = [Still_Ema, Still_Hiro, Still_Anan, Still_Noah, Still_HannaSherry, Still_YukiMeruru, Still_Margo];
+            else
+                ManosabaBackgroundList = [Still_Ema, Still_Hiro, Still_Anan];
         }
         public override void Unload()
         {
@@ -116,10 +114,13 @@ namespace SakurabaEmaMod.Menus.Managemments
             Still_Ema = null;
             Still_Hiro = null;
             Still_Anan = null;
-            Still_HannaSherry = null;
-            Still_Noah = null;
-            Still_YukiMeruru = null;
-            Still_Margo = null;
+            //if (!UsingMinimalLoading)
+            {
+                Still_HannaSherry = null;
+                Still_Noah = null;
+                Still_YukiMeruru = null;
+                Still_Margo = null;
+            }
 
 
             Alt_ButtonChosen = null;
@@ -128,11 +129,6 @@ namespace SakurabaEmaMod.Menus.Managemments
             Alt_CornerDeco = null;
             Alt_Mask = null;
             Alt_ExitChosen = null;
-
-            Yard_Tlipoca1 = null;
-            Yard_Tlipoca2 = null;
-            Yard_Leaf1 = null;
-            Yard_Leaf2 = null;
             ManosabaBackgroundList = null;
         }
     }

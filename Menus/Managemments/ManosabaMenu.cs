@@ -30,11 +30,18 @@ namespace SakurabaEmaMod.Menus.Managemments
         public static VideoPlayer BloomVideo;
         public override void Load()
         {
-            BloomVideo = new VideoPlayer();
+            if (!UsingMinimalLoading)
+                BloomVideo = new VideoPlayer();
         }
         public override int Music => GetMusic();
         private int GetMusic()
         {
+            if (UsingMinimalLoading)
+            {
+                return MusicLoader.GetMusicSlot(ManosabaMusic.Menu);
+            }
+
+
             if (PVs.BloomVideo.PlayBloom)
                 return MusicLoader.GetMusicSlot(ManosabaMusic.None);
             else

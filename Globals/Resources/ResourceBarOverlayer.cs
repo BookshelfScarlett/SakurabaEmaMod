@@ -96,7 +96,7 @@ namespace SakurabaEmaMod.Globals.Resources
             if (CompareAssets(context.texture, "MP_Panel_Right"))
             {
                 //雪莉的直接干掉，在postdraw里画
-                if(setter.Equals(ManosabaResource.TachibanaSherryBar))
+                if (setter.Equals(ManosabaResource.TachibanaSherryBar))
                 {
                     return true;
                 }
@@ -114,7 +114,7 @@ namespace SakurabaEmaMod.Globals.Resources
             }
             if (CompareAssets(context.texture, "MP_Fill"))
             {
-                
+
                 context.texture = setter.Panel_MP_Fill;
                 context.Draw();
                 return true;

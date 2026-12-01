@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using SakurabaEmaMod.Assets.Register;
 using Terraria;
 
 namespace SakurabaEmaMod.Globals.Methods
@@ -33,7 +34,21 @@ namespace SakurabaEmaMod.Globals.Methods
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Immediate, blendState, samplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.UIScaleMatrix);
         }
-
+        public static void EnterHudArea(this SpriteBatch SB, BlendState blendState)
+        {
+            SB.End();
+            SB.Begin(SpriteSortMode.Immediate, blendState, SamplerState.LinearClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.UIScaleMatrix);
+        }
+        public static void EnterHudArea(this SpriteBatch SB, BlendState blendState, SamplerState samplerState)
+        {
+            SB.End();
+            SB.Begin(SpriteSortMode.Immediate, blendState, samplerState, DepthStencilState.None, RasterizerState.CullNone, null, Main.UIScaleMatrix);
+        }
+        public static void EndHudArea(this SpriteBatch SB)
+        {
+            SB.End();
+            SB.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.UIScaleMatrix);
+        }
         public static void EndHudArea()
         {
             Main.spriteBatch.End();
@@ -43,6 +58,29 @@ namespace SakurabaEmaMod.Globals.Methods
         {
             SB.End();
             SB.BeginDefault();
+        }
+        public static void ApplyAlphaCut(Vector4 UVOffset, Vector2 UV, Vector2 UVMult, Color color)
+        {
+            Effect effect2 = ManosabaShaderAssets.AlphaFadeNoiseColor;
+            effect2.Parameters["uFadeoutLeftLength"].SetValue(UVOffset.X);
+            effect2.Parameters["uFadeinRigtLength"].SetValue(UVOffset.Y);
+            effect2.Parameters["uFadeinTopLength"].SetValue(UVOffset.Z);
+            effect2.Parameters["uFadeinBottomLength"].SetValue(UVOffset.W);
+            effect2.Parameters["UVOffset"].SetValue(UV);
+            effect2.Parameters["UVMult"].SetValue(UVMult);
+            effect2.Parameters["OverlayColor"].SetValue(color.ToVector4());
+            effect2.CurrentTechnique.Passes[0].Apply();
+        }
+        public static void ApplyAlphaCut(Vector4 UVOffset, Vector2 UV, Vector2 UVMult)
+        {
+            Effect effect2 = ManosabaShaderAssets.AlphaFade;
+            effect2.Parameters["uFadeoutLeftLength"].SetValue(UVOffset.X);
+            effect2.Parameters["uFadeinRigtLength"].SetValue(UVOffset.Y);
+            effect2.Parameters["uFadeinTopLength"].SetValue(UVOffset.Z);
+            effect2.Parameters["uFadeinBottomLength"].SetValue(UVOffset.W);
+            effect2.Parameters["UVOffset"].SetValue(UV);
+            effect2.Parameters["UVMult"].SetValue(UVMult);
+            effect2.CurrentTechnique.Passes[0].Apply();
         }
         public static RasterizerState ShowTriangleShapeForVertex(this SpriteBatch SB)
         {

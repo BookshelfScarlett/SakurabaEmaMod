@@ -47,7 +47,8 @@ namespace SakurabaEmaMod.Menus.Managemments
             //退出
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.UIScaleMatrix);
-            BloomVideo.Draw();
+            if (!UsingMinimalLoading)
+                BloomVideo.Draw();
         }
         /// <summary>
         /// 用于在左上角绘制需要的文本内容
@@ -70,14 +71,14 @@ namespace SakurabaEmaMod.Menus.Managemments
                 DynamicSpriteFont dynamicSpriteFont = ManosabaFonts.等线.Value;
                 Vector2 scale = new(1.0f);
                 Vector2 Size = ChatManager.GetStringSize(dynamicSpriteFont, DrawTextValue, scale);
-                Vector2 ori = new(Size.X,Size.Y);
+                Vector2 ori = new(Size.X, Size.Y);
                 //绘制的位置一定程度上需要偏移
                 //考虑到这里只有一个横条按钮需要用到这个文本。直接硬编码
                 Vector2 textPos = new(Size.X + 215f, 120f);
                 for (int i = 0; i < 8; i++)
-                    ChatManager.DrawColorCodedString(SB, dynamicSpriteFont, DrawTextValue, textPos + ToRadians(60f * i).ToRotationVector2() * 2f, Color.Black , 0, ori, scale);
+                    ChatManager.DrawColorCodedString(SB, dynamicSpriteFont, DrawTextValue, textPos + ToRadians(60f * i).ToRotationVector2() * 2f, Color.Black, 0, ori, scale);
                 ChatManager.DrawColorCodedString(SB, dynamicSpriteFont, DrawTextValue, textPos, Color.White, 0, ori, scale);
-                
+
                 SB.End();
                 SB.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearWrap, DepthStencilState.None, RasterizerState.CullNone, null, Main.UIScaleMatrix);
             }

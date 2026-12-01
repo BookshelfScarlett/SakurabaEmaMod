@@ -34,7 +34,7 @@ namespace SakurabaEmaMod.Menus.AltMenu
             if (IsEnable && !IsFading)
             {
                 Opacity = Lerp(Opacity, 1f, 0.2f);
-                
+
             }
             //只有松开esc，才会允许Opacity的递减
             //这里仍然有个问题是如果玩家持续不断按住esc，仍然会退出到主界面
@@ -87,7 +87,7 @@ namespace SakurabaEmaMod.Menus.AltMenu
                 DynamicSpriteFont dynamicSpriteFont = ManosabaFonts.等线.Value;
                 Vector2 scale = new(1.0f);
                 Vector2 Size = ChatManager.GetStringSize(dynamicSpriteFont, TextValue, scale);
-                Vector2 ori = new(Size.X,Size.Y);
+                Vector2 ori = new(Size.X, Size.Y);
                 //绘制的位置一定程度上需要偏移
                 //考虑到这里只有一个横条按钮需要用到这个文本。直接硬编码
                 Vector2 textPos = new(310f, 120f);

@@ -87,5 +87,30 @@ Configs: {
 				Default by false
 				'''
 		}
+
+		UseDefaultFont: {
+			Label: "[i:AlphabetStatue0]Use Default Font For Textbox"
+			Tooltip:
+				'''
+				Enabls to using Terraria's default font for Textbox, instead of modded one
+				Default by false
+				'''
+		}
+	}
+
+	ManosabaServerConfig: {
+		DisplayName: Server Option
+
+		MinimalLoading: {
+			Label: "[i:ArrowSign]Minimal Loading"
+			Tooltip:
+				'''
+				Enables to load the mod with minimal RAM usage as much as possible
+				This will make mod stop loading Bloom(PVs), with main title screen background options
+				except Sakuraba Ema, Nikaidou Hiro and Natsume Anan
+				If you want the mod takes less RAM usage for performance, this will help.
+				Default by false
+				'''
+		}
 	}
 }

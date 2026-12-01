@@ -2,54 +2,43 @@
 using SakurabaEmaMod.Globals.Class;
 using SakurabaEmaMod.Globals.Enums;
 using SakurabaEmaMod.Globals.Methods;
-using SakurabaEmaMod.Rarity.RarityShiny;
+using SakurabaEmaMod.Rarity.RarityDrawHandler;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using static Terraria.ModLoader.BackupIO;
 
 namespace SakurabaEmaMod.Items.Vanity
 {
-    public class JougasakiNoahItem : CharactorVanity
+    public class JougasakiNoahItem : CharactorVanityAlt
     {
-        public override short SetCharactor => ManosabaGirlID.JougasakiNoah;
-        public override int SetRarity => RarityType<JougasakiNoahRarity>();
-        public override TextboxVanity VanityData => new TextboxVanity()
+        protected override Charactor SetCharactor => Charactor.JougasakiNoah;
+        public override SideTextColor VanityData => new SideTextColor()
         {
             BackgroundEdgeColor = Color.White * .95f,
-            BackgroundColor = Color.Black * .35f,
+            BackgroundColor = Color.Black * .9f,
             TextColor = Color.White,
             TextEdgeColor = Color.Black,
             TitleEdgeColor = Color.White,
             TitleColor = Color.Black,
         };
-        public override void ExLoad()
-        {
-            EquipLoader.AddEquipTexture(Mod, TexturePath + "Hair", EquipType.Back, this);
-        }
-        public override void ExModifyTooltip(List<TooltipLine> tooltips)
+        public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
             //i诺TV你们赢了
+            base.ModifyTooltips(tooltips);
             string localName = Main.LocalPlayer.ManosabaMod().NoahCryDeath ? "CrySound" : "RegularSound";
             tooltips.CreateTooltip(this.GetLocalizedValue(localName), LineName: "SoundName");
         }
-        public override bool ExPreDrawTooltipLine(DrawableTooltipLine line, ref int yOffset)
+        public override void PostDrawTooltipLine(DrawableTooltipLine line)
         {
-
-            if (line.IsThisLine("Tooltip0"))
+            if(line.Mod==Mod.Name&&line.Name=="SoundName")
             {
-                JougasakiNoahRarity.DrawMore(line);
-                return false;
+                RarityDrawHelper.OverrideOtherTooltip(line, SetCharactor);
             }
-            if (line.Name == "SoundName" && line.Mod == Mod.Name)
-            {
-                JougasakiNoahRarity.DrawMore(line);
-                return false;
-            }
-            return true;
+            base.PostDrawTooltipLine(line);
         }
+
         public override void AddRecipes()
         {
             CreateRecipe().
@@ -86,7 +75,6 @@ namespace SakurabaEmaMod.Items.Vanity
             if (equip)
             {
                 string name = nameof(JougasakiNoahItem);
-                Player.back = EquipLoader.GetEquipSlot(Mod, name, EquipType.Back);
                 Player.legs = EquipLoader.GetEquipSlot(Mod, name, EquipType.Legs);
                 Player.body = EquipLoader.GetEquipSlot(Mod, name, EquipType.Body);
                 Player.head = EquipLoader.GetEquipSlot(Mod, name, EquipType.Head);

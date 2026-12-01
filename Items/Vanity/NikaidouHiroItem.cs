@@ -8,21 +8,22 @@ using Terraria.ModLoader.IO;
 
 namespace SakurabaEmaMod.Items.Vanity
 {
-    public class NikaidouHiroItem : CharactorVanity
+    public class NikaidouHiroItem : CharactorVanityAlt
     {
-        public override short SetCharactor => ManosabaGirlID.NikaidouHiro;
-        public override TextboxVanity VanityData => new TextboxVanity()
+        protected override Charactor SetCharactor => Charactor.NikaidouHiro;
+        public override SideTextColor VanityData => new SideTextColor()
         {
-            BackgroundEdgeColor = Color.Lerp(Color.Red, Color.IndianRed,0.1f) with { A = 255},
-            BackgroundColor = Color.Lerp(Color.Black,Color.White,0.132f)* .5f,
-            TextColor = Color.Lerp(Color.Red,Color.White,0.134f) with { A = 255},
+            BackgroundEdgeColor = Color.Lerp(Color.Red, Color.IndianRed, 0.1f) with { A = 255 },
+            BackgroundColor = Color.Lerp(Color.Black, Color.White, 0.132f) * .95f,
+            TextColor = Color.Lerp(Color.Red, Color.White, 0.134f) with { A = 255 },
             TextEdgeColor = Color.Black,
             TitleEdgeColor = Color.Red,
             TitleColor = Color.Black,
         };
 
-        public override void ExLoad()
+        public override void Load()
         {
+            base.Load();
             EquipLoader.AddEquipTexture(Mod, TexturePath + "Hair", EquipType.Back, this);
         }
         public override void AddRecipes()
@@ -35,8 +36,7 @@ namespace SakurabaEmaMod.Items.Vanity
                 Register();
         }
     }
-
-    public class HiroPlayer: ModPlayer
+    public class HiroPlayer : ModPlayer
     {
         public bool Equipped = false;
         public override void ResetEffects()

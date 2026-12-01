@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using SakurabaEmaMod.Globals.Class;
 using SakurabaEmaMod.Globals.Enums;
-using SakurabaEmaMod.Rarity.RarityShiny;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -9,20 +8,19 @@ using Terraria.ModLoader.IO;
 
 namespace SakurabaEmaMod.Items.Vanity
 {
-    public class TachibanaSherryItem : CharactorVanity
+    public class TachibanaSherryItem : CharactorVanityAlt
     {
-        public override short SetCharactor => ManosabaGirlID.TachibanaSherry;
-        public override TextboxVanity VanityData => new TextboxVanity()
+        protected override Charactor SetCharactor => Charactor.TachibanaSherry;
+        public override SideTextColor VanityData => new SideTextColor()
         {
             BackgroundEdgeColor = Color.White,
-            BackgroundColor = Color.CornflowerBlue* .35f,
+            BackgroundColor = Color.CornflowerBlue * .95f,
             TextColor = Color.White,
             TextEdgeColor = Color.Lerp(Color.RoyalBlue, Color.CornflowerBlue, 0.4f),
             TitleEdgeColor = Color.Lerp(Color.RoyalBlue, Color.CornflowerBlue, 0.4f),
             TitleColor = Color.White,
         };
 
-        public override int SetRarity => RarityType<TachibanaSherryRarity>();
         public override void AddRecipes()
         {
             CreateRecipe().
@@ -33,7 +31,7 @@ namespace SakurabaEmaMod.Items.Vanity
                 Register();
         }
     }
-    public class SherryPlayer: ModPlayer
+    public class SherryPlayer : ModPlayer
     {
         public bool Equipped = false;
         public override void ResetEffects()

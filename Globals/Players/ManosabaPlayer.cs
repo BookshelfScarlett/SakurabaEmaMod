@@ -2,7 +2,7 @@
 using SakurabaEmaMod.Core.Configs;
 using SakurabaEmaMod.Globals.Enums;
 using SakurabaEmaMod.Items.Vanity;
-using Steamworks;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
@@ -53,6 +53,44 @@ namespace SakurabaEmaMod.Globals.Players
             NoahCryDeath = tag.GetBool(nameof(NoahCryDeath));
 
         }
+        public HashSet<string> SakurabaEmaName =
+        [
+            "sakuraba",
+            "ema",
+            "樱羽艾玛",
+            "艾玛"
+        ];
+        public HashSet<string> NatsumeAnanName =
+        [
+            "natusme",
+            "anan",
+            "夏目安安",
+            "安安"
+        ];
+        public HashSet<string> NikaidouHiroName =
+        [
+            "nikaidou",
+            "hiro",
+            "二阶堂希罗",
+            "希罗"
+        ];
+        public HashSet<string> JougasakiNoahName =
+        [
+            "jougasaki",
+            "noah",
+            "城崎诺亚",
+            "诺亚"
+        ];
+        public HashSet<string> TachibanaSherryName =
+        [
+            "tachibana",
+            "sherry",
+            "橘雪莉",
+            "雪莉",
+            "对莉"
+        ];
+
+
         public override void OnEnterWorld()
         {
             if (Main.myPlayer != Player.whoAmI)
@@ -60,29 +98,29 @@ namespace SakurabaEmaMod.Globals.Players
             if (IsGiveAnyVanityItem)
                 return;
             string name = Player.name.ToLower();
-            if(name.Contains("sakuraba") || name.Contains("ema") || name.Contains("樱羽艾玛") || name.Contains("艾玛"))
+            if (SakurabaEmaName.Contains(name))
             {
                 IsGiveAnyVanityItem = true;
-                Player.QuickSpawnItemDirect(Player.GetSource_FromThis(), ItemType<SakurabaEmma>());
+                Player.QuickSpawnItemDirect(Player.GetSource_FromThis(), ItemType<SakurabaEmaItem>());
             }
-            if (name.Contains("natsume") || name.Contains("anan") || name.Contains("夏目安安") || name.Contains("安安"))
+            if (NatsumeAnanName.Contains(name))
             {
                 IsGiveAnyVanityItem = true;
                 Player.QuickSpawnItemDirect(Player.GetSource_FromThis(), ItemType<NatsumeAnanItem>());
             }
-            if (name.Contains("nikaidou") || name.Contains("hiro") || name.Contains("二阶堂希罗") || name.Contains("希罗"))
+            if (NikaidouHiroName.Contains(name))
             {
                 IsGiveAnyVanityItem = true;
                 Player.QuickSpawnItemDirect(Player.GetSource_FromThis(), ItemType<NikaidouHiroItem>());
             }
-            if (name.Contains("jougasaki") || name.Contains("noa") || name.Contains("城崎诺亚") || name.Contains("诺亚"))
+            if (JougasakiNoahName.Contains(name))
             {
-                IsGiveAnyVanityItem= true;
+                IsGiveAnyVanityItem = true;
                 Player.QuickSpawnItemDirect(Player.GetSource_FromThis(), ItemType<JougasakiNoahItem>());
             }
-            if (name.Contains("tachibana") || name.Contains("sherry") || name.Contains("橘雪莉") || name.Contains("雪莉"))
+            if (TachibanaSherryName.Contains(name))
             {
-                IsGiveAnyVanityItem= true;
+                IsGiveAnyVanityItem = true;
                 Player.QuickSpawnItemDirect(Player.GetSource_FromThis(), ItemType<TachibanaSherryItem>());
             }
 
@@ -105,7 +143,7 @@ namespace SakurabaEmaMod.Globals.Players
             if (ManosabaGirl != ManosabaGirlID.None && !ManosabaClientConfig.Instance.NoCharactorParticle)
             {
                 UpdateVanityOnNeed();
-                DrawParticleOnNeed(); 
+                DrawParticleOnNeed();
             }
         }
         public override void PostUpdate()
@@ -124,7 +162,7 @@ namespace SakurabaEmaMod.Globals.Players
                 NoahCryDeath = !NoahCryDeath;
             }
             //我的天哪还有i玛TV
-            if (Main.HoverItem.type == ItemType<SakurabaEmma>())
+            if (Main.HoverItem.type == ItemType<SakurabaEmaItem>())
             {
                 SoundStyle playSound = !EmaKiangSound ? ManosabaSounds.Ema_Kiang : ManosabaSounds.Ema_HitSound;
                 SoundEngine.PlaySound(playSound, Player.Center);
@@ -145,10 +183,10 @@ namespace SakurabaEmaMod.Globals.Players
             //艾玛由于最开始的类名问题，而且因为已经实装很久了，这里没法像上面一样接入到统一管理内
             //因此这里是手动进行的特判
             if (ManosabaGirl == ManosabaGirlID.SakurabaEma)
-                name = nameof(SakurabaEmma);
+                name = nameof(SakurabaEmaItem);
             //一些特殊情况。如安安有一个额外的头发……
             //怎么都是特殊情况。
-            if (ManosabaGirl == ManosabaGirlID.NatsumeAnan || ManosabaGirl == ManosabaGirlID.NikaidouHiro || ManosabaGirl == ManosabaGirlID.JougasakiNoah)
+            if (ManosabaGirl == ManosabaGirlID.NatsumeAnan || ManosabaGirl == ManosabaGirlID.NikaidouHiro)
                 Player.back = EquipLoader.GetEquipSlot(Mod, name, EquipType.Back);
             Player.legs = EquipLoader.GetEquipSlot(Mod, name, EquipType.Legs);
             Player.body = EquipLoader.GetEquipSlot(Mod, name, EquipType.Body);
@@ -170,6 +208,8 @@ namespace SakurabaEmaMod.Globals.Players
                     ManosabaGirlID.JougasakiNoah => nameof(Charactor.JougasakiNoah),
                     ManosabaGirlID.TachibanaSherry => nameof(Charactor.TachibanaSherry),
                     ManosabaGirlID.ToonoHanna => nameof(Charactor.ToonoHanna),
+                    ManosabaGirlID.HikamiMeruru => nameof(Charactor.HikamiMeruru),
+                    ManosabaGirlID.KurobeNanoka => nameof(Charactor.KurobeNanoka),
                     _ => nameof(Charactor.None),
                 };
             }

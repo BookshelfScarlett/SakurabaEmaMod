@@ -18,7 +18,7 @@ namespace SakurabaEmaMod.Core.Hud
         /// <summary>
         /// 如果当前有任何正在执行的专场。
         /// </summary>
-        public static bool AnyActive => ActiveCtuscenes != null; 
+        public static bool AnyActive => ActiveCtuscenes != null;
         /// <summary>
         /// 为专场整了个队列排队的功能
         /// </summary>
@@ -43,7 +43,8 @@ namespace SakurabaEmaMod.Core.Hud
         }
         public override void OnWorldUnload()
         {
-            BloomVideo.IsUnloadWorld = true;
+            if (!UsingMinimalLoading)
+                BloomVideo.IsUnloadWorld = true;
         }
 
         public override void PostUpdateEverything()

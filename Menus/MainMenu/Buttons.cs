@@ -8,7 +8,10 @@ using SakurabaEmaMod.Menus.AltMenu;
 using SakurabaEmaMod.Menus.Class;
 using SakurabaEmaMod.Menus.Managemments;
 using System;
+using System.Collections;
 using System.Linq;
+using System.Linq.Expressions;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -51,7 +54,7 @@ namespace SakurabaEmaMod.Menus.MainMenu
                 return;
 
             string textValue = Mod.GetLocalizationKey("Menu.ButtonOption").ToLangValue();
-             //实际绘制
+            //实际绘制
             DynamicSpriteFont dynamicSpriteFont = ManosabaFonts.等线.Value;
             Vector2 scale = new(1);
             Vector2 Size = ChatManager.GetStringSize(dynamicSpriteFont, textValue, scale);
@@ -99,7 +102,7 @@ namespace SakurabaEmaMod.Menus.MainMenu
                 return;
 
             string textValue = Mod.GetLocalizationKey("Menu.ButtonOption").ToLangValue();
-             //实际绘制
+            //实际绘制
             DynamicSpriteFont dynamicSpriteFont = ManosabaFonts.等线.Value;
             Vector2 scale = new(1);
             Vector2 Size = ChatManager.GetStringSize(dynamicSpriteFont, textValue, scale);
@@ -139,7 +142,7 @@ namespace SakurabaEmaMod.Menus.MainMenu
                 return;
 
             string textValue = Mod.GetLocalizationKey("Menu.ButtonOption").ToLangValue();
-             //实际绘制
+            //实际绘制
             DynamicSpriteFont dynamicSpriteFont = ManosabaFonts.等线.Value;
             Vector2 scale = new(1);
             Vector2 Size = ChatManager.GetStringSize(dynamicSpriteFont, textValue, scale);
@@ -150,8 +153,8 @@ namespace SakurabaEmaMod.Menus.MainMenu
             for (int i = 0; i < 8; i++)
                 DrawText(ToRadians(60 * i).ToRotationVector2() * 1.5f, Color.Black);
 
-            DrawText(Vector2.Zero, IsHover ?Color.HotPink : Color.White);
-            void DrawText(Vector2 posMove,Color color)
+            DrawText(Vector2.Zero, IsHover ? Color.HotPink : Color.White);
+            void DrawText(Vector2 posMove, Color color)
             {
                 Vector2 textPos = spritePosition - Vector2.UnitY * 55f;
                 ChatManager.DrawColorCodedString(sb, dynamicSpriteFont, textValue, textPos + posMove, color * Opacity, 0, ori, scale);
@@ -182,7 +185,7 @@ namespace SakurabaEmaMod.Menus.MainMenu
             if (!isCN)
                 return;
             string textValue = Mod.GetLocalizationKey("Menu.ButtonOption").ToLangValue();
-             //实际绘制
+            //实际绘制
             DynamicSpriteFont dynamicSpriteFont = ManosabaFonts.等线.Value;
             Vector2 scale = new(1f);
             Vector2 Size = ChatManager.GetStringSize(dynamicSpriteFont, textValue, scale);
@@ -192,8 +195,8 @@ namespace SakurabaEmaMod.Menus.MainMenu
             DrawText(new Vector2(1.2f, 1.2f), Color.Black);
             for (int i = 0; i < 8; i++)
                 DrawText(ToRadians(60 * i).ToRotationVector2() * 2f, Color.Black);
-            DrawText(Vector2.Zero,Color.White);
-            void DrawText(Vector2 posMove,Color color)
+            DrawText(Vector2.Zero, Color.White);
+            void DrawText(Vector2 posMove, Color color)
             {
                 Vector2 textPos = spritePosition + Vector2.UnitY * 10f + Vector2.UnitX * -6f;
                 ChatManager.DrawColorCodedString(sb, dynamicSpriteFont, textValue, textPos + posMove, color * Opacity, 0, ori, scale);
@@ -201,11 +204,146 @@ namespace SakurabaEmaMod.Menus.MainMenu
         }
 
     }
+    /// <summary>
+    /// 对tmod内部主菜单相关私有成员的反射访问封装
+    /// <br>随着tmod版本更新可能会发生变动，这里一定得时刻查看情况</br>
+    /// <br>记得编译的时候缓存为委托避免大量开销</br>
+    /// </summary>
+    public static class MenuReflect
+    {
+        #region 一堆构造基础
+        public static readonly Type MenuLoaderType;
+        public static readonly Type ModMenuType;
+
+        public static readonly Func<object> CurrentMenu;
+        public static readonly Func<IList> Menus;
+        public static readonly Func<string[]> KnownMenus;
+
+        public static readonly Func<object, bool> GetIsNew;
+        public static readonly Action<object, bool> SetIsNew;
+        public static readonly Func<object, bool> GetIsAvailable;
+        public static readonly Func<object, string> GetFullName;
+        public static readonly Func<object, string> GetDisplayName;
+
+        public static readonly Func<bool> NotifyNewThemes;
+        public static readonly Action<int> OffsetModMenu;
+        #endregion
+
+        //准备一个反射封装器
+        static MenuReflect()
+        {
+            Assembly asm = typeof(ModLoader).Assembly;
+
+            MenuLoaderType = asm.GetType("Terraria.ModLoader.MenuLoader");
+            ModMenuType = asm.GetType("Terraria.ModLoader.ModMenu");
+
+            if (MenuLoaderType == null || ModMenuType == null)
+                throw new TypeLoadException("找不到 MenuLoader / ModMenu 类型，请检查 tModLoader 版本。");
+
+            CurrentMenu = MakeStaticGetter<object>(MenuLoaderType, "CurrentMenu");
+            Menus = MakeStaticGetter<IList>(MenuLoaderType, "menus");
+            KnownMenus = MakeStaticGetter<string[]>(MenuLoaderType, "KnownMenus");
+
+            GetIsNew = MakeInstanceGetter<bool>(ModMenuType, "IsNew");
+            SetIsNew = MakeInstanceSetter<bool>(ModMenuType, "IsNew");
+            GetIsAvailable = MakeInstanceGetter<bool>(ModMenuType, "IsAvailable");
+            GetFullName = MakeInstanceGetter<string>(ModMenuType, "FullName");
+            GetDisplayName = MakeInstanceGetter<string>(ModMenuType, "DisplayName");
+
+            NotifyNewThemes = MakeStaticGetter<bool>(typeof(ModLoader), "notifyNewMainMenuThemes");
+            OffsetModMenu = MakeStaticAction<int>(MenuLoaderType, "OffsetModMenu");
+        }
+
+        /// <summary>
+        /// 通用访问器生成
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private static MemberInfo FindMember(Type type, string name)
+        {
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic
+                                     | BindingFlags.Static | BindingFlags.Instance
+                                     | BindingFlags.FlattenHierarchy;
+            return (MemberInfo)type.GetProperty(name, flags) ?? type.GetField(name, flags);
+        }
+
+        private static Func<T> MakeStaticGetter<T>(Type type, string name)
+        {
+            MemberInfo member = FindMember(type, name)
+                ?? throw new MissingMemberException(type.FullName, name);
+
+            Expression access = member is PropertyInfo p
+                ? Expression.Property(null, p)
+                : Expression.Field(null, (FieldInfo)member);
+
+            return Expression.Lambda<Func<T>>(Expression.Convert(access, typeof(T))).Compile();
+        }
+
+        private static Func<object, T> MakeInstanceGetter<T>(Type type, string name)
+        {
+            MemberInfo member = FindMember(type, name)
+                ?? throw new MissingMemberException(type.FullName, name);
+
+            ParameterExpression obj = Expression.Parameter(typeof(object), "obj");
+            Expression typed = Expression.Convert(obj, type);
+            Expression access = member is PropertyInfo p
+                ? Expression.Property(typed, p)
+                : Expression.Field(typed, (FieldInfo)member);
+
+            return Expression.Lambda<Func<object, T>>(
+                Expression.Convert(access, typeof(T)), obj).Compile();
+        }
+
+        private static Action<object, T> MakeInstanceSetter<T>(Type type, string name)
+        {
+            MemberInfo member = FindMember(type, name)
+                ?? throw new MissingMemberException(type.FullName, name);
+
+            ParameterExpression obj = Expression.Parameter(typeof(object), "obj");
+            ParameterExpression val = Expression.Parameter(typeof(T), "val");
+            Expression typed = Expression.Convert(obj, type);
+            Expression access = member is PropertyInfo p
+                ? Expression.Property(typed, p)
+                : Expression.Field(typed, (FieldInfo)member);
+
+            return Expression.Lambda<Action<object, T>>(
+                Expression.Assign(access, val), obj, val).Compile();
+        }
+        /// <summary>
+        /// 生成一个调用静态方法的委托，忽略原方法返回值。
+        /// </summary>
+        private static Action<TArg> MakeStaticAction<TArg>(Type type, string methodName)
+        {
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic
+                                     | BindingFlags.Static | BindingFlags.FlattenHierarchy;
+
+            MethodInfo method = type.GetMethod(methodName, flags, null, new[] { typeof(TArg) }, null)
+                ?? throw new MissingMethodException(type.FullName, methodName);
+
+            ParameterExpression arg = Expression.Parameter(typeof(TArg), "arg");
+            Expression call = Expression.Call(method, arg);
+
+            //如果方法返回非void，用Block把结果丢弃
+            if (method.ReturnType != typeof(void))
+                call = Expression.Block(call, Expression.Empty());
+
+            return Expression.Lambda<Action<TArg>>(call, arg).Compile();
+        }
+    }
+    /// <summary>
+    /// 因为这个模组的菜单页面把tModLoader自己的菜单管理完全干掉了，而tModLoader不知道为什么
+    /// <br>偏偏把切换模组菜单的 <c>MenuLoader.OffsetModMenu</c> 标成了非公开不给用</br>
+    /// <br>本来还能靠Krafs.Publicizer把它全部扒出来直接用，但不知道为什么tmod这里不给编译通过了</br>
+    /// <br>所以只能被迫全程走反射，并且提前在静态构造里把方法编译成委托，免得每帧都得重新Invoke</br>
+    /// </summary>
     public class SwitchMenu : ManosabaHud
     {
         public string TextValue;
         public override void PostUpdate()
         {
+            /*
+            这一段为使用krafs的情况下的原本的代码，暂时保留了
             ModMenu currentMenu = MenuLoader.CurrentMenu;
             int newMenus;
             lock (MenuLoader.menus)
@@ -217,11 +355,35 @@ namespace SakurabaEmaMod.Menus.MainMenu
                 }
                 newMenus = MenuLoader.menus.Count((ModMenu m) => m.IsNew);
             }
+            string displayName = MenuReflect.GetDisplayName(currentMenu);
             Position = new Vector2(Main.screenWidth / 2, Main.screenHeight - 20);
             DynamicSpriteFont font = FontAssets.MouseText.Value;
             TextValue = $"{Language.GetTextValue("tModLoader.ModMenuSwap")}: {currentMenu.DisplayName}{(newMenus == 0 ? "" : ModLoader.notifyNewMainMenuThemes ? $" ({newMenus} New)" : "")}";
             Vector2 size = ChatManager.GetStringSize(font, ChatManager.ParseMessage(TextValue, DrawColor).ToArray(), Vector2.One);
             Rectangle = Utils.CenteredRectangle(Position, size);
+            */
+            object currentMenu = MenuReflect.CurrentMenu();
+            IList menus = MenuReflect.Menus();
+            string[] knownMenus = MenuReflect.KnownMenus();
+
+            int newMenus = 0;
+            lock (menus)
+            {
+                foreach (object menu in menus)
+                {
+                    bool isNew = MenuReflect.GetIsAvailable(menu)
+                              && !knownMenus.Contains(MenuReflect.GetFullName(menu));
+                    MenuReflect.SetIsNew(menu, isNew);
+                    if (isNew) newMenus++;
+                }
+            }
+            string displayName = MenuReflect.GetDisplayName(currentMenu);
+            string newSuffix = newMenus > 0 && MenuReflect.NotifyNewThemes() ? $" ({newMenus} New)" : "";
+            DynamicSpriteFont font = FontAssets.MouseText.Value;
+            Position = new Vector2(Main.screenWidth * 0.5f, Main.screenHeight - 20f);
+            TextValue = $"{Language.GetTextValue("tModLoader.ModMenuSwap")}: {displayName}{newSuffix}";
+            Vector2 size = ChatManager.GetStringSize(font, ChatManager.ParseMessage(TextValue, DrawColor).ToArray(), Vector2.One);
+            Rectangle = Utils.CenteredRectangle(Position, size * .65f);
         }
         public override void StartHover()
         {
@@ -244,14 +406,14 @@ namespace SakurabaEmaMod.Menus.MainMenu
         {
             if (ManosabaMenu.CanSwitchToOtherMenu)
             {
-                MenuLoader.OffsetModMenu(1);
+                MenuReflect.OffsetModMenu(1);
             }
         }
         public override void OnMouseRightRelease()
         {
             if (ManosabaMenu.CanSwitchToOtherMenu)
             {
-                MenuLoader.OffsetModMenu(-1);
+                MenuReflect.OffsetModMenu(-1);
             }
         }
         public override void Draw(SpriteBatch spriteBatch)
@@ -266,7 +428,7 @@ namespace SakurabaEmaMod.Menus.MainMenu
             //在这里画模组的版本字号。
 
             Vector2 scale = new(1);
-            string TextValue2 = "Ver. 1.3.2.3";
+            string TextValue2 = "Ver. 1.3.5.1";
             font = ManosabaFonts.BookAntiqua.Value;
             Vector2 size2 = ChatManager.GetStringSize(font, TextValue, Vector2.One * scale);
             Vector2 ori = size2 / 2;

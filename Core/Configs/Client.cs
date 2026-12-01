@@ -16,6 +16,10 @@ namespace SakurabaEmaMod.Core.Configs
         [BackgroundColor(192, 54, 64, 192)]
         [DefaultValue(false)]
         public bool ParticleDontEmitLight { get; set; }
+
+        [BackgroundColor(192, 54, 64, 192)]
+        [DefaultValue(false)]
+        public bool UseDefaultFont { get; set; }
         [BackgroundColor(192, 54, 64, 192)]
         [DefaultValue(false)]
         public bool NoFinalBloomPlay { get; set; }
@@ -24,7 +28,7 @@ namespace SakurabaEmaMod.Core.Configs
         public bool UseCharactorLifeBar { get; set; }
         [BackgroundColor(192, 54, 64, 192)]
         [DefaultValue(false)]
-        public bool TraditionalTooltipShowcase{ get; set; }
+        public bool TraditionalTooltipShowcase { get; set; }
         [BackgroundColor(192, 54, 64, 192)]
         [DefaultValue(false)]
         public bool NoCustomCharactorSounds { get; set; }

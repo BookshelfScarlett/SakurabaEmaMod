@@ -6,7 +6,7 @@ using Terraria;
 
 namespace SakurabaEmaMod.Particles
 {
-    public class KiraStar: BaseParticle
+    public class KiraStar : BaseParticle
     {
         public bool UseRot = false;
         public Color InitColor;
@@ -59,7 +59,7 @@ namespace SakurabaEmaMod.Particles
             DrawColor = InitColor;
             Velocity *= 0.96f;
             Rotation += SpinSpeed;
-            if(LifetimeRatio > 0.8f)
+            if (LifetimeRatio > 0.8f)
                 Scale = Lerp(Scale, 0, 0.2f);
             //太小的情况下直接处死粒子就行了
             if (Scale < BeginScale * 0.15f)
@@ -70,7 +70,7 @@ namespace SakurabaEmaMod.Particles
             Texture2D star = ManosabaTexture.Particle_KiraStar.Value;
             Vector2 drawPos = Position - Main.screenPosition;
 
-            spriteBatch.Draw(star, drawPos, null, DrawColor * Opacity, Rotation, star.Size()/2, Scale, SpriteEffects.None, 0);
+            spriteBatch.Draw(star, drawPos, null, DrawColor * Opacity, Rotation, star.Size() / 2, Scale, SpriteEffects.None, 0);
         }
     }
 }

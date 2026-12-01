@@ -13,7 +13,7 @@ namespace SakurabaEmaMod.Globals.Methods
         /// </summary>
         /// <param name="line"></param>
         /// <returns></returns>
-        public static bool IsItemName(this DrawableTooltipLine line) => IsThisLine(line, "ItemName"); 
+        public static bool IsItemName(this DrawableTooltipLine line) => IsThisLine(line, "ItemName");
         /// <summary>
         /// 判断这一行是否为你需要的Tooltipname和ModName
         /// </summary>

@@ -9,11 +9,13 @@ namespace SakurabaEmaMod.Assets.Register
         public static Asset<Video> BloomPV { get; private set; }
         public override void Load()
         {
-            BloomPV = Request<Video>("SakurabaEmaMod/Assets/Videos/Bloom");
+            if (!UsingMinimalLoading)
+                BloomPV = Request<Video>("SakurabaEmaMod/Assets/Videos/Bloom");
         }
         public override void Unload()
         {
-            BloomPV = null;
+            if (!UsingMinimalLoading)
+                BloomPV = null;
         }
     }
 }
