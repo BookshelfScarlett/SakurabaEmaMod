@@ -68,7 +68,7 @@ namespace SakurabaEmaMod.Menus.Managemments
             }
             catch (Exception ex)
             {
-                // 异常：创建默认JSON并使用默认ID
+                //异常：创建默认JSON并使用默认ID
                 CurrentFileName = DefaultFileName;
                 string defaultFilePath = Path.Combine(FilePath, CurrentFileName);
                 var defaultConfig = new BackgroundConfig { BackgroundID = BackgroundConfig.DefaultID };

@@ -436,7 +436,6 @@ namespace SakurabaEmaMod.Globals.SideTextPanel
         /// <returns>
         /// 返回该侧边栏底部的Y坐标
         /// </returns>
-
         public static int DrawSideTextPanel(ReadOnlyCollection<TooltipLine> lines, IReadOnlyList<SideTextPanelData> list, int x, int y,
             bool drawBorder = true, float globalScale = .85f, Color bgC = default, Color edgeC = default, int extraY = 0, bool useShinyBorder = false)
         {
@@ -522,7 +521,6 @@ namespace SakurabaEmaMod.Globals.SideTextPanel
         /// <returns>
         /// 返回该侧边栏底部的Y坐标
         /// </returns>
-
         public static int DrawSideTextEdgePanel(ReadOnlyCollection<TooltipLine> lines, IReadOnlyList<SideTextPanelData> list, int x, int y, Color edgeTextColor,
             bool drawBorder = true, float globalScale = .85f, Color bgC = default, Color edgeC = default, int extraY = 0, bool useShinyBorder = false)
         {

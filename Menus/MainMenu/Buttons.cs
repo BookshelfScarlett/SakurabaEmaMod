@@ -426,7 +426,6 @@ namespace SakurabaEmaMod.Menus.MainMenu
             ChatManager.DrawColorCodedString(spriteBatch, font, TextValue, Position, Color.Silver * ratios, 0, size / 2, Vector2.One * Scale2);
 
             //在这里画模组的版本字号。
-
             Vector2 scale = new(1);
             string TextValue2 = "Ver. 1.3.5.1";
             font = ManosabaFonts.BookAntiqua.Value;
